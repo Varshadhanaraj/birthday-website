@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sanjaay 💙</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Segoe UI',sans-serif;
+  background: linear-gradient(135deg,#ff758c,#6a11cb);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* Heading */
+h1{
+  font-size:2rem;
+  margin-bottom:20px;
+  text-shadow:0 0 10px #fff,0 0 20px #ff99cc,0 0 30px #ff4da6;
+}
+
+/* Message */
+.message{
+  max-width:700px;
+  padding:0 20px;
+}
+
+.message p{
+  margin:12px 0;
+  line-height:1.6;
+  font-size:1rem;
+}
+
+/* Image */
+.image-container{
+  margin-top:20px;
+}
+
+.image-container img{
+  width:260px;
+  height:auto;
+  border-radius:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* Confetti */
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+
+/* Mobile */
+@media(max-width:600px){
+  h1{
+    font-size:1.5rem;
+  }
+  .message p{
+    font-size:0.9rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Happy Birthday to my forever person - Sanjaay 🎉</h1>
+
+<div class="message">
+  <p>
+    You’re not just my best friend — you’re my safe place, my calm in chaos, 
+    and the reason work never feels heavy. I’m truly grateful that a colleague 
+    turned into such a wonderful friend. Your positivity, support, and sense 
+    of humor make every day better.
+  </p>
+
+  <p>
+    Thank you for being there through every high, low, and random moment. 
+    You deserve a year full of growth, success, happiness, and everything 
+    your heart has been quietly working toward. Keep shining — both 
+    professionally and personally. 😊
+  </p>
+
+  <p>
+    No matter where life takes us, I know I’ll always have you — 
+    and that’s one of my biggest blessings. 💙
+  </p>
+</div>
+
+<div class="image-container">
+  <img src="photo.jpg" alt="Birthday Photo">
+</div>
+
+<canvas id="confettiCanvas"></canvas>
+
+<script>
+const canvas = document.getElementById("confettiCanvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for(let i=0;i<150;i++){
+  particles.push({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*6+2,
+    color:`hsl(${Math.random()*360},70%,60%)`,
+    speed:Math.random()*3+2
+  });
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=p.color;
+    ctx.fill();
+    p.y += p.speed;
+    if(p.y>canvas.height){
+      p.y=0;
+    }
+  });
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
